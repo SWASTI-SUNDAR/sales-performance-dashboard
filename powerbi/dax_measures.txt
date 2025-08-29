@@ -1,0 +1,19 @@
+Total Sales = SUM(sales_cleaned[NetSales])
+Total Profit = SUM(sales_cleaned[Profit])
+Total Orders = COUNTROWS(sales_cleaned)
+Total Customers = DISTINCTCOUNT(sales_cleaned[CustomerID])
+
+Avg Order Value = DIVIDE([Total Sales], [Total Orders])
+
+YoY Sales = 
+VAR CurrYear = MAX(sales_cleaned[Year])
+VAR PrevYear = CurrYear - 1
+RETURN
+CALCULATE([Total Sales], sales_cleaned[Year] = PrevYear)
+
+Sales YoY % = DIVIDE([Total Sales] - [YoY Sales], [YoY Sales])
+
+Top Category Sales = 
+CALCULATE([Total Sales], 
+    TOPN(1, VALUES(sales_cleaned[Category]), [Total Sales], DESC)
+)
